@@ -74,49 +74,10 @@ class Komik extends BaseController
     // view save
     public function save()
     {
-        // validasi input wajib diisi
-        // judul
-        if (!$this->validate([
-            'judul' => [
-                'rules' => 'required|is_unique[komik.judul]',
-                'errors' => [
-                    'required' => '{field} komik harus diisi',
-                    'is_unique' => '{field} komik sudah terdaftar',
-                ]
-            ]
-        ]));
-        // penulis
-        if (!$this->validate([
-            'penulis' => [
-                'rules' => 'required|is_unique[komik.penulis]',
-                'errors' => [
-                    'required' => '{field} penulis harus diisi',
-                    'is_unique' => '{field} penulis sudah terdaftar',
-                ]
-            ]
-        ]));
-        // penerbit
-        if (!$this->validate([
-            'penerbit' => [
-                'rules' => 'required|is_unique[komik.penerbit]',
-                'errors' => [
-                    'required' => '{field} penerbit harus diisi',
-                    'is_unique' => '{field} penerbit sudah terdaftar',
-                ]
-            ],
-            'sampul' => [
-                'rules' => 'max_size[sampul,1024]|is_image[sampul]|mime_in[sampul,image/jpg,image/png,image/jpeg]',
-                'errors' => [
-                    'max_size' => 'Ukuran gambar terlalu besar',
-                    'is_image' => 'Yang anda pilih bukan Gambar',
-                    'mime_in' => 'Yang anda pilih bukan Gambar',
-                ]
-            ]
-        ])) {
-            // $validation = \Config\Services::validation();
-            // return redirect()->to('/Komik/create')->withInput()->with('validation', $validation);
+        if (!$this->validate($this->aturanKomik('required|is_unique[komik.judul]'))) {
             return redirect()->to('/Komik/create')->withInput();
         }
+
         // ambil gambar
         $fileSampul = $this->request->getFile('sampul');
         // apakah tidak ada gambar yg diupload
@@ -189,23 +150,7 @@ class Komik extends BaseController
             $rule_judul = 'required|is_unique[komik.judul]';
         }
 
-        if (!$this->validate([
-            'judul' => [
-                'rules' => $rule_judul,
-                'errors' => [
-                    'required' => '{field} harus diisi',
-                    'is_unique' => '{field}  sudah terdaftar',
-                ]
-            ],
-            'sampul' => [
-                'rules' => 'max_size[sampul,1024]|is_image[sampul]|mime_in[sampul,image/jpg,image/png,image/jpeg]',
-                'errors' => [
-                    'max_size' => 'Ukuran gambar terlalu besar',
-                    'is_image' => 'Yang anda pilih bukan Gambar',
-                    'mime_in' => 'Yang anda pilih bukan Gambar',
-                ]
-            ]
-        ])) {
+        if (!$this->validate($this->aturanKomik($rule_judul))) {
             // $validation = \Config\Services::validation();
             return redirect()->to('/Komik/edit/' . $this->request->getVar('slug'))->withInput();
             // ->with('validation', $validation);
@@ -243,5 +188,35 @@ class Komik extends BaseController
 
 
         return redirect()->to('/komik');
+    }
+
+    // Aturan validasi yang dipakai form tambah dan form ubah.
+    private function aturanKomik(string $aturanJudul): array
+    {
+        return [
+            'judul' => [
+                'rules' => $aturanJudul,
+                'errors' => [
+                    'required' => '{field} komik harus diisi',
+                    'is_unique' => '{field} komik sudah terdaftar',
+                ]
+            ],
+            'penulis' => [
+                'rules' => 'required',
+                'errors' => ['required' => '{field} harus diisi']
+            ],
+            'penerbit' => [
+                'rules' => 'required',
+                'errors' => ['required' => '{field} harus diisi']
+            ],
+            'sampul' => [
+                'rules' => 'max_size[sampul,1024]|is_image[sampul]|mime_in[sampul,image/jpg,image/png,image/jpeg]',
+                'errors' => [
+                    'max_size' => 'Ukuran gambar terlalu besar',
+                    'is_image' => 'Yang anda pilih bukan Gambar',
+                    'mime_in' => 'Yang anda pilih bukan Gambar',
+                ]
+            ]
+        ];
     }
 }
