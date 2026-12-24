@@ -21,8 +21,8 @@ A web application for managing comic data. It was built to practice the MVC patt
 Prerequisites: PHP, Composer, and MySQL.
 
 ```bash
-git clone https://github.com/rifkihariyanto25/Belajar_CRUD_PhpCodeigniter4.git
-cd Belajar_CRUD_PhpCodeigniter4
+git clone https://github.com/rifkihariyanto25/codeigniter4-comic-crud.git
+cd codeigniter4-comic-crud
 composer install
 cp env .env
 ```
