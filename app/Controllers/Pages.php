@@ -19,7 +19,7 @@ class Pages extends BaseController
     public function about()
     {
         $data = [
-            'title' => 'About| Daftar'
+            'title' => 'Tentang | DIkomik aja'
         ];
 
         return view('pages/about', $data);

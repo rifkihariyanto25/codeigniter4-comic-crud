@@ -12,13 +12,13 @@ A web application for managing comic data. It was built to practice the MVC patt
 ## Tech Stack
 
 - CodeIgniter 4
-- PHP 7.2 or later
+- PHP 7.2 to 7.4
 - MySQL
 - Faker
 
 ## Getting Started
 
-Prerequisites: PHP, Composer, and MySQL.
+Prerequisites: PHP 7.2 to 7.4, Composer, and MySQL. The bundled CodeIgniter 4.0.4 does not run on PHP 8.
 
 ```bash
 git clone https://github.com/rifkihariyanto25/codeigniter4-comic-crud.git
