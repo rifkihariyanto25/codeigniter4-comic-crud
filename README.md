@@ -1,24 +1,24 @@
-# CRUD Komik dengan CodeIgniter 4
+# Comic CRUD with CodeIgniter 4
 
-Aplikasi web untuk mengelola data komik. Proyek ini merupakan latihan pola MVC dan operasi CRUD dengan CodeIgniter 4.
+A web application for managing comic data. It was built to practice the MVC pattern and CRUD operations with CodeIgniter 4.
 
-## Fitur
+## Features
 
-- Tambah, ubah, hapus, dan lihat detail komik
-- Unggah gambar sampul dengan validasi ukuran dan jenis berkas
-- Daftar orang dengan pencarian dan paginasi
-- Migrasi dan seeder untuk data orang
+- Add, edit, delete, and view comics
+- Cover image upload with file size and type validation
+- People list with search and pagination
+- Migration and seeder for people data
 
-## Teknologi
+## Tech Stack
 
 - CodeIgniter 4
-- PHP 7.2 atau lebih baru
+- PHP 7.2 or later
 - MySQL
 - Faker
 
-## Cara Menjalankan
+## Getting Started
 
-Prasyarat: PHP, Composer, dan MySQL.
+Prerequisites: PHP, Composer, and MySQL.
 
 ```bash
 git clone https://github.com/rifkihariyanto25/Belajar_CRUD_PhpCodeigniter4.git
@@ -27,12 +27,12 @@ composer install
 cp env .env
 ```
 
-Atur koneksi basis data pada `.env`, lalu impor `databasenya/komik.sql` yang memuat tabel komik dan orang. Setelah itu, jalankan server.
+Set the database connection in `.env`, then import `databasenya/komik.sql`, which contains the comic and people tables. After that, start the server.
 
 ```bash
 php spark serve
 ```
 
-## Catatan
+## Notes
 
-- Aplikasi tersedia di `http://localhost:8080`.
+- The application is available at `http://localhost:8080`.
